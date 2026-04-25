@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Mascotas</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="static/css/variables.css">
+    <link rel="stylesheet" href="static/css/scrollbar.css">
+    <link rel="stylesheet" href="static/css/pets.css">
+</head>
+
+<body>
+
+    <!-- Header con Flexbox — justify-content y align-items aplicados en .nav-content -->
+    <header class="header-container">
+        <nav class="nav-content">
+            <h1 class="title">Mis<span>Mascotas</span></h1>
+
+            <a href="index.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Volver al Portafolio
+            </a>
+        </nav>
+    </header>
+
+
+    <main class="main-container">
+
+        <section class="pets-section">
+            <h2 class="section-title">Galería de Mascotas</h2>
+            <p class="section-subtitle">Conoce a los compañeros de código</p>
+
+            <!--
+                Galeria de mascotas
+            -->
+            <div class="pets-grid">
+
+                <article class="pet-card pet-card--featured">
+                    <img src="static/img/max.webp" alt="Max">
+                    <div class="pet-info">
+                        <h3>Max</h3>
+                        <p>Siempre sonriente, parece entender todo y disfruta la atención constante.</p>
+                    </div>
+                </article>
+
+                <article class="pet-card">
+                    <img src="static/img/luna.jpg" alt="Luna">
+                    <div class="pet-info">
+                        <h3>Luna</h3>
+                        <p>Mirada traviesa, siempre parece estar planeando algo mientras observa.</p>
+                    </div>
+                </article>
+
+                <article class="pet-card">
+                    <img src="static/img/rocky.jpg" alt="Rocky">
+                    <div class="pet-info">
+                        <h3>Rocky</h3>
+                        <p>Serio y atento, transmite calma con solo mirar fijamente.</p>
+                    </div>
+                </article>
+
+                <article class="pet-card">
+                    <img src="static/img/catto.jpeg" alt="Catto">
+                    <div class="pet-info">
+                        <h3>Catto</h3>
+                        <p>Expresión divertida y curiosa, como si acabara de descubrir algo raro.</p>
+                    </div>
+                </article>
+
+                <article class="pet-card pet-card--wide">
+                    <img src="static/img/happy.jpg" alt="Happy">
+                    <div class="pet-info">
+                        <h3>Happy</h3>
+                        <p>Con cara de satisfacción total, parece orgulloso de absolutamente todo.</p>
+                    </div>
+                </article>
+
+                <article class="pet-card">
+                    <img src="static/img/sancho.jpg" alt="Sancho">
+                    <div class="pet-info">
+                        <h3>Sancho</h3>
+                        <p>Tranquilo pero juzgando silenciosamente, una presencia imponente.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <span class="footer-copy">
+                <i class="fa-solid fa-copyright"></i>
+                Zerik — All rights reserved
+            </span>
+
+            <div class="footer-links">
+                <a href="https://github.com/Zerik-Official" target="_blank">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+
+                <a href="https://discord.com/users/738137581295763576" target="_blank">
+                    <i class="fa-brands fa-discord"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>

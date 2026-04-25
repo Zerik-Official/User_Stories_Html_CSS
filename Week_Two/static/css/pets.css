@@ -1,0 +1,203 @@
+.header-container {
+    position: sticky;
+    top: 0;
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Flexbox distribuye el título y el botón de regreso */
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;                  /* Activa Flexbox */
+    justify-content: space-between; /* Título a la izquierda, link a la derecha */
+    align-items: center;            /* Centra verticalmente */
+}
+
+.title span {
+    color: var(--purple);
+}
+
+/* Link de regreso: Flexbox para alinear ícono y texto */
+.back-link {
+    text-decoration: none;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: var(--purple);
+    text-shadow: 0 0 10px var(--purple-glow);
+}
+
+
+/* --- Main --- */
+
+.main-container {
+    min-height: calc(100vh - 140px); /* Resta header + footer */
+    padding: 60px 20px;
+}
+
+
+/* Galería de mascotas con Grid + Flexbox --- */
+
+.pets-section {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--purple);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 40px;
+}
+
+/*
+    Contenedor de la galería: CSS Grid en mosaico.
+    Se definen 3 columnas de igual tamaño con minmax para que
+    sean responsivas ls cards especiales ocupan más columnas
+    o filas usando grid-area / grid-column / grid-row.
+*/
+.pets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(240px, 1fr)); /* 3 columnas responsivas */
+    gap: 24px;
+}
+
+/*
+    Cada tarjeta usa Flexbox internamente para
+    apilar imagen e información de forma vertical.
+*/
+.pet-card {
+    display: flex;
+    flex-direction: column;         /* Imagen arriba, info abajo */
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.pet-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-hover);
+}
+
+/* Card destacada: ocupa 2 filas (mosaico vertical) */
+.pet-card--featured {
+    grid-row: span 2;
+}
+
+/* Card ancha: ocupa 2 columnas (mosaico horizontal) */
+.pet-card--wide {
+    grid-column: span 2;
+}
+
+.pet-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 0 15px var(--purple-glow);
+}
+
+/* Info de cada mascota: Flexbox para alinear texto */
+.pet-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 20px;
+    background-color: var(--bg-card);
+}
+
+.pet-info h3 {
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+.pet-info p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Responsivo: 2 columnas en pantallas medianas */
+@media (max-width: 768px) {
+    .pets-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .pet-card--featured,
+    .pet-card--wide {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .pets-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* --- Footer --- */
+
+.footer {
+    border-top: 1px solid var(--border);
+    background-color: var(--bg);
+    padding: 20px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-copy {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.footer-links {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-links a {
+    font-size: 1.3rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: white;
+    background-color: var(--purple);
+    box-shadow: 0 0 15px var(--purple-glow);
+    transform: translateY(-3px) scale(1.05);
+}
